@@ -1,0 +1,17 @@
+[project]
+name = "cardgen"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "openpyxl",
+    "jinja2",
+    "playwright",
+    "Pillow",
+    "pypdf",
+    "typer[all]",
+    "streamlit",
+]
+
+[project.scripts]
+cardgen = "cardgen.cli:app"
