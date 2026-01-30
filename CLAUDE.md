@@ -1,53 +1,56 @@
-# Cardgen — генератор карт для настольных игр
+# CLAUDE.md
 
-## Роль Claude
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Claude только проверяет код и говорит что исправить. Код пишет пользователь.
+## Обзор
 
-## Структура проекта
+Cardgen — генератор карт для настольных игр. Шаблон карты на HTML/CSS/Jinja2, данные из Excel, рендер через Playwright в PNG, экспорт в PDF / спрайт-атлас / Tabletop Simulator.
 
-```
-d:\Code\Cardgen\
-├── cardgen/
-│   ├── __init__.py
-│   ├── config.py          # CardConfig + load_template_config()
-│   ├── reader.py           # чтение Excel → list[dict]
-│   ├── renderer.py         # Jinja2 + Playwright → PNG
-│   ├── exporter.py         # сборка атласа и PDF
-│   ├── cli.py              # CLI (typer)
-│   └── ui.py               # Streamlit UI
-├── templates/
-│   └── example/
-│       ├── card.html        # Jinja2 шаблон карты
-│       └── config.py        # конфиг шаблона (width, height, dpi, cols, filters)
-├── data/
-│   └── example.xlsx
-├── output/
-├── main.py                  # точка входа для тестирования
-└── pyproject.toml
+## Команды
+
+При установки зависимостей, устанавливаться они должны в локальный .venv. 
+То есть сначала надо создать .venv и активировать его.
+
+```bash
+# Установка
+pip install -e .
+playwright install chromium
+
+# Запуск тестового скрипта
+python main.py
+
+# CLI
+cardgen render --template templates/example --data data/example.xlsx --output output/
+
+# Web UI
+flask --app cardgen.ui run
 ```
 
 ## Архитектура
 
-### Конфиг шаблона
+**Пайплайн данных:**
+```
+Excel → reader.py → list[dict] → renderer.py (Jinja2 + Playwright) → PNG → exporter.py → PDF / атлас
+```
 
-Каждый шаблон хранит рядом с собой `config.py` с параметрами:
-- `width`, `height` — размеры карты в пикселях
-- `cols` — колонок в атласе
-- `dpi` — разрешение
-- `filters` — dict с Jinja2 фильтрами (имя → функция)
+**Рабочая директория** находится вне этого проекта, на стороне пользователя. В UI пользователь выбирает рабочую директорию, и приложение работает с файлами из неё. Структура рабочей директории:
+```
+workspace/
+  templates/         # шаблоны карт
+    <name>/
+      card.html      # Jinja2-шаблон карты (только содержимое, без обёртки)
+      card.css       # стили карты
+      config.yaml    # размеры карты (width, height, dpi)
+  shared/            # общие HTML/CSS фрагменты
+  data/              # Excel-файлы с данными
+  output/            # результаты рендера
+```
 
-`cardgen/config.py` загружает этот конфиг через `load_template_config(template_path)`.
+Конфиг загружается через `load_template_config(template_path)` из `cardgen/config.py` в датакласс `CardConfig`.
 
-## Шаги реализации
+**Интерфейсы:** CLI на Typer (`cardgen/cli.py`), Web UI на Flask (`cardgen/ui.py`).
 
-1. [x] config.py — CardConfig + load_template_config (в процессе правки)
-2. [ ] reader.py — read_excel(path) → list[dict]
-3. [ ] templates/example/card.html — Jinja2 шаблон
-4. [ ] templates/example/config.py — пример конфига шаблона
-5. [ ] renderer.py — render_html + render_cards (Playwright)
-6. [ ] exporter.py — make_atlas + make_pdf
-7. [ ] main.py — точка входа для тестирования
-8. [ ] cli.py — typer CLI
-9. [ ] ui.py — Streamlit
-10. [ ] pyproject.toml
+## Стек
+
+Python 3.11+, Jinja2, Playwright, pandas + openpyxl, Pillow, pypdf, Typer, Flask, PyYAML.
+

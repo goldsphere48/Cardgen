@@ -3,15 +3,18 @@ name = "cardgen"
 version = "1.0.0"
 requires-python = ">=3.11"
 dependencies = [
-    "pandas",
     "openpyxl",
     "jinja2",
     "playwright",
     "Pillow",
     "pypdf",
     "typer[all]",
-    "streamlit",
+    "pyyaml",
+    "flask",
 ]
 
 [project.scripts]
 cardgen = "cardgen.cli:app"
+
+[tool.setuptools]
+packages = ["cardgen"]

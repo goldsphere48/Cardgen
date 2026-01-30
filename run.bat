@@ -1,0 +1,1 @@
+flask --app cardgen.ui run --debug

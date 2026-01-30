@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <link rel="stylesheet" href="static/style.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardgen</title>
+</head>
+
+<body class="body">
+    <div class="header">
+        <div class="toolbar">
+            <div class="toolbar-brand">Cardgen</div>
+            <div class="toolbar-separator"></div>
+            <button class="btn btn-toolbar" id="btn-open-project">
+                <span class="btn-icon">&#128193;</span> Open Project
+            </button>
+            <span class="project-path" id="project-path">No project selected</span>
+        </div>
+    </div>
+
+    <div class="main">
+        <!-- Left sidebar: settings & export -->
+        <aside class="sidebar">
+            <div class="panel">
+                <div class="panel-header">Template</div>
+                <div class="panel-body">
+                    <select class="select" id="template-select" disabled>
+                        <option value="">-- select template --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">Data</div>
+                <div class="panel-body">
+                    <select class="select" id="data-select" disabled>
+                        <option value="">-- select data file --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">Export</div>
+                <div class="panel-body export-buttons">
+                    <button class="btn btn-export" id="btn-export-pdf" disabled>
+                        <span class="btn-icon">&#128196;</span> Export PDF
+                    </button>
+                    <button class="btn btn-export" id="btn-export-tts" disabled>
+                        <span class="btn-icon">&#127922;</span> Tabletop Simulator
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center: preview -->
+        <section class="content">
+            <div class="preview-area" id="preview-area">
+                <div class="preview-placeholder">
+                    <div class="placeholder-icon">&#128196;</div>
+                    <div class="placeholder-text">Select a card from the list to preview</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right sidebar: card list -->
+        <aside class="cardlist">
+            <div class="cardlist-section">
+                <div class="cardlist-header">Template</div>
+                <ul class="cardlist-items" id="template-list">
+                    <li class="cardlist-empty">No template selected</li>
+                </ul>
+            </div>
+
+            <div class="cardlist-divider"></div>
+
+            <div class="cardlist-section cardlist-section--deck">
+                <div class="cardlist-header">Deck</div>
+                <ul class="cardlist-items" id="deck-list">
+                    <li class="cardlist-empty">No deck generated</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</body>
+
+</html>
