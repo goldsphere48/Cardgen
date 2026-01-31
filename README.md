@@ -1,50 +1,52 @@
 # Cardgen
 
-Генератор карт для настольных игр. Шаблон карты создаётся на HTML + CSS + Jinja2, данные берутся из Excel-таблицы, рендерится колода.
+![Cardgen UI](image.png)
 
-## Как это работает
+A card generator for tabletop games. Card templates are built with HTML + CSS + Jinja2, data comes from Excel spreadsheets, and decks are rendered via Playwright.
 
-1. Создайте шаблон карты на HTML/CSS с Jinja2-подстановками
-2. Заполните данные карт в Excel-таблице
-3. Cardgen подставляет данные в шаблон и рендерит каждую карту через Playwright
-4. Экспортируйте колоду в PDF, спрайт-атлас или формат Tabletop Simulator
+## How it works
 
-## Структура проекта
+1. Create a card template using HTML/CSS with Jinja2 placeholders
+2. Fill in card data in an Excel spreadsheet
+3. Cardgen injects data into the template and renders each card via Playwright
+4. Export the deck as PDF, sprite atlas, or Tabletop Simulator format
+
+## Project structure
 
 ```
 cardgen/
-  config.py        # загрузка конфига шаблона
+  config.py        # template config loader
   reader.py        # Excel -> list[dict]
   renderer.py      # Jinja2 + Playwright -> PNG
-  exporter.py      # сборка атласа / PDF
+  exporter.py      # atlas / PDF assembly
   ui.py            # Web UI (Flask)
 templates/
   example/
-    card.html      # Jinja2-шаблон карты
+    card.html      # Jinja2 card template
     card.css
-    config.yaml    # размеры карты, dpi
+    config.yaml    # card dimensions, dpi
 data/
-  example.xlsx     # пример данных
+  example.xlsx     # sample data
 ```
 
-## Использование
+## Usage
 
 ```bash
 flask --app cardgen.ui run
 ```
 
-## Стек
+## Stack
 
 - **Python 3.12+**
-- **Jinja2** — шаблонизация HTML
-- **Playwright** — рендер HTML/CSS в PNG
-- **pandas + openpyxl** — чтение данных из Excel
-- **Pillow** — обработка изображений, сборка спрайт-атласа
-- **pypdf** — экспорт в PDF
-- **Flask** — веб-интерфейс
-- **PyYAML** — конфиг шаблонов
+- **Jinja2** — HTML templating
+- **Playwright** — HTML/CSS to PNG rendering
+- **pandas + openpyxl** — Excel data reading
+- **Pillow** — image processing, sprite atlas assembly
+- **pypdf** — PDF export
+- **Flask** — web interface
+- **PyYAML** — template config
 
-## Установка
+## Installation
 
 ```bash
 pip install -e .
