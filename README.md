@@ -17,7 +17,6 @@ cardgen/
   reader.py        # Excel -> list[dict]
   renderer.py      # Jinja2 + Playwright -> PNG
   exporter.py      # сборка атласа / PDF
-  cli.py           # CLI (typer)
   ui.py            # Web UI (Flask)
 templates/
   example/
@@ -29,14 +28,6 @@ data/
 ```
 
 ## Использование
-
-### CLI
-
-```bash
-python -m cardgen.cli render --template templates/example --data data/example.xlsx --output output/
-```
-
-### Web UI
 
 ```bash
 flask --app cardgen.ui run
@@ -50,7 +41,6 @@ flask --app cardgen.ui run
 - **pandas + openpyxl** — чтение данных из Excel
 - **Pillow** — обработка изображений, сборка спрайт-атласа
 - **pypdf** — экспорт в PDF
-- **Typer** — CLI-интерфейс
 - **Flask** — веб-интерфейс
 - **PyYAML** — конфиг шаблонов
 

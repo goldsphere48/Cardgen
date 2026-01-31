@@ -5,16 +5,12 @@ requires-python = ">=3.11"
 dependencies = [
     "openpyxl",
     "jinja2",
-    "playwright",
     "Pillow",
     "pypdf",
-    "typer[all]",
     "pyyaml",
     "flask",
+    "playwright",
 ]
-
-[project.scripts]
-cardgen = "cardgen.cli:app"
 
 [tool.setuptools]
 packages = ["cardgen"]

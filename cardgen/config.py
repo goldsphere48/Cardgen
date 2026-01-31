@@ -6,8 +6,8 @@ import yaml
 
 @dataclass
 class CardConfig:
-    width: int = 500
-    height: int = 700
+    width: float = 63.0   # mm
+    height: float = 88.0  # mm
     dpi: int = 300
 
 

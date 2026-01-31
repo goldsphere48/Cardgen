@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-    <link rel="stylesheet" href="static/style.css" />
+    <link rel="stylesheet" href="static/css/style.css" />
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cardgen</title>
@@ -17,6 +17,8 @@
                 <span class="btn-icon">&#128193;</span> Open Project
             </button>
             <span class="project-path" id="project-path">No project selected</span>
+            <div class="toolbar-spacer"></div>
+            <button class="btn-theme" id="btn-theme" title="Toggle theme">&#9790;</button>
         </div>
     </div>
 
@@ -38,18 +40,52 @@
                     <select class="select" id="data-select" disabled>
                         <option value="">-- select data file --</option>
                     </select>
+                    <button class="btn btn-export" id="btn-generate" disabled style="margin-top: 8px; width: 100%;">
+                        Generate Deck
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">Card Back</div>
+                <div class="panel-body">
+                    <select class="select" id="back-template-select" disabled>
+                        <option value="">-- no back template --</option>
+                    </select>
+                    <button class="btn btn-export" id="btn-export-back-png" disabled style="margin-top: 8px; width: 100%;">
+                        Export Back PNG
+                    </button>
                 </div>
             </div>
 
             <div class="panel">
                 <div class="panel-header">Export</div>
-                <div class="panel-body export-buttons">
-                    <button class="btn btn-export" id="btn-export-pdf" disabled>
-                        <span class="btn-icon">&#128196;</span> Export PDF
-                    </button>
-                    <button class="btn btn-export" id="btn-export-tts" disabled>
-                        <span class="btn-icon">&#127922;</span> Tabletop Simulator
-                    </button>
+                <div class="panel-body">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px;">
+                        <label style="font-size: 12px;">
+                            Cols
+                            <input class="select" type="number" id="atlas-cols" value="10" min="1" max="20" style="width: 100%; margin-top: 2px;">
+                        </label>
+                        <label style="font-size: 12px;">
+                            Rows
+                            <input class="select" type="number" id="atlas-rows" value="7" min="1" max="20" style="width: 100%; margin-top: 2px;">
+                        </label>
+                        <label style="font-size: 12px;">
+                            Gap mm
+                            <input class="select" type="number" id="atlas-gap" value="0" min="0" max="10" step="0.5" style="width: 100%; margin-top: 2px;">
+                        </label>
+                    </div>
+                    <div class="export-buttons">
+                        <button class="btn btn-export" id="btn-export-pdf" disabled>
+                            <span class="btn-icon">&#128196;</span> Export PDF
+                        </button>
+                        <button class="btn btn-export" id="btn-export-tts" disabled>
+                            <span class="btn-icon">&#127922;</span> Tabletop Simulator
+                        </button>
+                        <button class="btn btn-export" id="btn-export-backs-pdf" disabled>
+                            <span class="btn-icon">&#128196;</span> Export Backs PDF
+                        </button>
+                    </div>
                 </div>
             </div>
         </aside>
@@ -61,6 +97,11 @@
                     <div class="placeholder-icon">&#128196;</div>
                     <div class="placeholder-text">Select a card from the list to preview</div>
                 </div>
+            </div>
+            <div class="preview-nav" id="preview-nav" style="display:none;">
+                <button class="btn-nav" id="btn-prev" title="Previous card">&#8592;</button>
+                <span class="nav-counter" id="nav-counter">0 / 0</span>
+                <button class="btn-nav" id="btn-next" title="Next card">&#8594;</button>
             </div>
         </section>
 
@@ -83,6 +124,7 @@
             </div>
         </aside>
     </div>
+<script src="static/js/app.js"></script>
 </body>
 
 </html>
